@@ -2,7 +2,6 @@ package in.projectX.TodoApp.module;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import org.springframework.web.bind.annotation.GetMapping;
 
 import java.time.LocalDateTime;
 

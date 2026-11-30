@@ -14,6 +14,8 @@ public class TodoTaskService {
     private final TodoTaskRepository repository;
 
     public void addTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
+        TodoTask todoTask = getTodoTask(requestTodoTaskDTO);
+        repository.save(todoTask);
     }
 
     private TodoTask getTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
