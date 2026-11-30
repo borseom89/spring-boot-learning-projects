@@ -38,15 +38,9 @@ public class TodoTaskService {
         return false;
     }
 
-//    View Method!
-
     public List<TodoTask> viewAllTask() {
         return repository.findAll();
     }
-
-
-
-
     private TodoTask getTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
         TodoTask todoTask = new TodoTask();
         todoTask.setTask(requestTodoTaskDTO.getTask());
