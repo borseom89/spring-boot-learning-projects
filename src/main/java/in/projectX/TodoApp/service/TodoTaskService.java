@@ -1,6 +1,7 @@
 package in.projectX.TodoApp.service;
 
 import in.projectX.TodoApp.DTO.RequestTodoTaskDTO;
+import in.projectX.TodoApp.DTO.ResponceTodoTaskDTO;
 import in.projectX.TodoApp.module.TodoTask;
 import in.projectX.TodoApp.repository.TodoTaskRepository;
 import lombok.RequiredArgsConstructor;
@@ -14,9 +15,10 @@ import java.util.List;
 public class TodoTaskService {
     private final TodoTaskRepository repository;
 
-    public void addTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
+    public ResponceTodoTaskDTO addTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
         TodoTask todoTask = getTodoTask(requestTodoTaskDTO);
         repository.save(todoTask);
+        return showTodoTask(todoTask);
     }
 
     public String setTaskIsCompleted(int id) {
@@ -47,6 +49,15 @@ public class TodoTaskService {
         todoTask.setComplete(false);
         todoTask.setCreateAt(LocalDateTime.now());
         return todoTask;
+    }
+
+    private ResponceTodoTaskDTO showTodoTask(TodoTask todoTask) {
+        ResponceTodoTaskDTO responceTodoTaskDTO = new ResponceTodoTaskDTO();
+        responceTodoTaskDTO.setCompleted(todoTask.isComplete());
+        responceTodoTaskDTO.setId(todoTask.getId());
+        responceTodoTaskDTO.setCreatedAt(todoTask.getCompletedAt());
+        responceTodoTaskDTO.setTask(todoTask.getTask());
+        return responceTodoTaskDTO;
     }
 
 }
