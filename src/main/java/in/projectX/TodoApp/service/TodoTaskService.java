@@ -18,6 +18,16 @@ public class TodoTaskService {
         repository.save(todoTask);
     }
 
+    public String setTaskIsCompleted(int id) {
+        TodoTask todoTask = repository.findById(id).orElse(null);
+        if (todoTask != null) {
+            todoTask.setComplete(true);
+            repository.save(todoTask);
+            return "Set As Completed!";
+        }
+        return "Cannot be set as completed!";
+    }
+
     private TodoTask getTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
         TodoTask todoTask = new TodoTask();
         todoTask.setTask(requestTodoTaskDTO.getTask());
