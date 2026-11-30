@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -35,6 +36,12 @@ public class TodoTaskService {
             return true;
         }
         return false;
+    }
+
+//    View Method!
+
+    public List<TodoTask> viewAllTask() {
+        return repository.findAll();
     }
 
 
