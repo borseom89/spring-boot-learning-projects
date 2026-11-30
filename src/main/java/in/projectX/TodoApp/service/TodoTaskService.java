@@ -28,6 +28,18 @@ public class TodoTaskService {
         return "Cannot be set as completed!";
     }
 
+    public boolean isDeleted(int id) {
+        TodoTask todoTask = repository.findById(id).orElse(null);
+        if (todoTask != null) {
+            repository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+
+
+
+
     private TodoTask getTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
         TodoTask todoTask = new TodoTask();
         todoTask.setTask(requestTodoTaskDTO.getTask());
