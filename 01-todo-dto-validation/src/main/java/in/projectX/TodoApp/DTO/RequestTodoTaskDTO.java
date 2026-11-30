@@ -9,6 +9,5 @@ import lombok.Data;
 public class RequestTodoTaskDTO {
     @NotBlank
     @NotEmpty
-    @NotNull
     private String task;
 }
