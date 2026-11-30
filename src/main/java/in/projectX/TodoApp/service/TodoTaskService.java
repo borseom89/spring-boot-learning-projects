@@ -1,0 +1,27 @@
+package in.projectX.TodoApp.service;
+
+import in.projectX.TodoApp.DTO.RequestTodoTaskDTO;
+import in.projectX.TodoApp.module.TodoTask;
+import in.projectX.TodoApp.repository.TodoTaskRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+
+@Service
+@RequiredArgsConstructor
+public class TodoTaskService {
+    private final TodoTaskRepository repository;
+
+    public void addTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
+    }
+
+    private TodoTask getTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
+        TodoTask todoTask = new TodoTask();
+        todoTask.setTask(requestTodoTaskDTO.getTask());
+        todoTask.setComplete(false);
+        todoTask.setCreateAt(LocalDateTime.now());
+        return todoTask;
+    }
+
+}
