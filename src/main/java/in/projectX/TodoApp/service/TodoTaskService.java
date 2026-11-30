@@ -25,6 +25,7 @@ public class TodoTaskService {
         TodoTask todoTask = repository.findById(id).orElse(null);
         if (todoTask != null) {
             todoTask.setComplete(true);
+            todoTask.setCompletedAt(LocalDateTime.now());
             repository.save(todoTask);
             return "Set As Completed!";
         }
