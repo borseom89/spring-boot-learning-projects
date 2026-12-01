@@ -2,6 +2,7 @@ package in.projectX.TodoApp.service;
 
 import in.projectX.TodoApp.DTO.RequestTodoTaskDTO;
 import in.projectX.TodoApp.DTO.ResponceTodoTaskDTO;
+import in.projectX.TodoApp.globalExceptionHandler.customeException.TaskIdNotFoundException;
 import in.projectX.TodoApp.module.TodoTask;
 import in.projectX.TodoApp.repository.TodoTaskRepository;
 import lombok.RequiredArgsConstructor;
@@ -22,28 +23,23 @@ public class TodoTaskService {
     }
 
     public String setTaskIsCompleted(int id) {
-        TodoTask todoTask = repository.findById(id).orElse(null);
-        if (todoTask != null) {
-            todoTask.setComplete(true);
-            todoTask.setCompletedAt(LocalDateTime.now());
-            repository.save(todoTask);
-            return "Set As Completed!";
-        }
-        return "Cannot be set as completed!";
+        TodoTask todoTask = repository.findById(id).orElseThrow(() -> new TaskIdNotFoundException("Does not found! any id with this id = "+id));
+        todoTask.setComplete(true);
+        todoTask.setCompletedAt(LocalDateTime.now());
+        repository.save(todoTask);
+        return "Set As Completed!";
     }
 
-    public boolean isDeleted(int id) {
-        TodoTask todoTask = repository.findById(id).orElse(null);
-        if (todoTask != null) {
-            repository.deleteById(id);
-            return true;
-        }
-        return false;
+    public void isDeleted(int id) {
+        TodoTask todoTask = repository.findById(id).orElseThrow(() -> new TaskIdNotFoundException("Does not found to delete! any id with this id = "+id));
+        repository.delete(todoTask);
     }
 
     public List<TodoTask> viewAllTask() {
         return repository.findAll();
     }
+
+
     private TodoTask getTodoTask(RequestTodoTaskDTO requestTodoTaskDTO) {
         TodoTask todoTask = new TodoTask();
         todoTask.setTask(requestTodoTaskDTO.getTask());

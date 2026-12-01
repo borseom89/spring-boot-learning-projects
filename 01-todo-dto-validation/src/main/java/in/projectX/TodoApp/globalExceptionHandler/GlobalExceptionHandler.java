@@ -1,7 +1,9 @@
 package in.projectX.TodoApp.globalExceptionHandler;
 
 
+import in.projectX.TodoApp.globalExceptionHandler.DTO.ExceptionResponceDTO;
 import in.projectX.TodoApp.globalExceptionHandler.DTO.ValidationResponceDTO;
+import in.projectX.TodoApp.globalExceptionHandler.customeException.TaskIdNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -34,5 +36,29 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.badRequest().body(responceDTO);
     }
+
+    @ExceptionHandler(TaskIdNotFoundException.class)
+    public ResponseEntity<ExceptionResponceDTO> handleExceptionResponceDTO(TaskIdNotFoundException e) {
+        ExceptionResponceDTO exceptionResponceDTO = new ExceptionResponceDTO(
+                LocalDateTime.now(),
+                HttpStatus.OK.value(),
+                "Id Does Not Exist",
+                e.getLocalizedMessage()
+        );
+        return ResponseEntity.ok().body(exceptionResponceDTO);
+    }
+
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ExceptionResponceDTO> handleException(Exception e) {
+        ExceptionResponceDTO exceptionResponceDTO = new ExceptionResponceDTO(
+                LocalDateTime.now(),
+                HttpStatus.OK.value(),
+                "All Rounder Exception",
+                e.getLocalizedMessage()
+        );
+        return ResponseEntity.internalServerError().body(exceptionResponceDTO);
+    }
+
 
 }
