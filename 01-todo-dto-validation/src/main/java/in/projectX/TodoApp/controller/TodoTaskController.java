@@ -33,14 +33,14 @@ public class TodoTaskController {
     public ResponseEntity<String> doDelete(@RequestHeader int id) {
         boolean isDeleted = service.isDeleted(id);
         if (isDeleted) {
-            return new ResponseEntity<>("Deleted Successfully!",HttpStatus.OK);
+            return ResponseEntity.ok().body("Deleted Successfully!");
         }
-        return new ResponseEntity<>("Id Not Found!",HttpStatus.BAD_REQUEST);
+        return ResponseEntity.badRequest().body("Id Not Found!");
     }
 
     @GetMapping("/")
     public ResponseEntity<List<TodoTask>> viewAllTask() {
-        return new ResponseEntity<>(service.viewAllTask(),HttpStatus.OK);
+        return ResponseEntity.ok().body(service.viewAllTask());
     }
 
 
