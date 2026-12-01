@@ -4,6 +4,7 @@ import in.projectX.TodoApp.DTO.RequestTodoTaskDTO;
 import in.projectX.TodoApp.DTO.ResponceTodoTaskDTO;
 import in.projectX.TodoApp.module.TodoTask;
 import in.projectX.TodoApp.service.TodoTaskService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,13 +19,14 @@ public class TodoTaskController {
     private final TodoTaskService service;
 
     @PostMapping("/")
-    public ResponseEntity<ResponceTodoTaskDTO> addRequest(@RequestBody RequestTodoTaskDTO requestTodoTaskDTO) {
-        return new ResponseEntity<>(service.addTodoTask(requestTodoTaskDTO), HttpStatus.CREATED);
+    public ResponseEntity<ResponceTodoTaskDTO> addRequest(@RequestBody @Valid RequestTodoTaskDTO requestTodoTaskDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.addTodoTask(requestTodoTaskDTO));
     }
+
 
     @PutMapping("/")
     public ResponseEntity<String> SetAsCompleted(@RequestParam int id) {
-        return new ResponseEntity<>(service.setTaskIsCompleted(id),HttpStatus.OK);
+        return ResponseEntity.ok().body(service.setTaskIsCompleted(id));
     }
 
     @DeleteMapping("/")
