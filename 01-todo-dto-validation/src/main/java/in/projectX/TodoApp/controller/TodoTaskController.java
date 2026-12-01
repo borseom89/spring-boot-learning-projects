@@ -31,11 +31,8 @@ public class TodoTaskController {
 
     @DeleteMapping("/")
     public ResponseEntity<String> doDelete(@RequestHeader int id) {
-        boolean isDeleted = service.isDeleted(id);
-        if (isDeleted) {
-            return ResponseEntity.ok().body("Deleted Successfully!");
-        }
-        return ResponseEntity.badRequest().body("Id Not Found!");
+        service.isDeleted(id);
+        return ResponseEntity.ok().body("Deleted Successfully!");
     }
 
     @GetMapping("/")
