@@ -26,9 +26,13 @@ public class LoggingFilter implements Filter {
 
         httpServletResponse.setHeader("XID",uuid);
 
+        long milisecondtime = System.currentTimeMillis();
+
         if (token.equals("2006")) {
             chain.doFilter(request,response);
+            long duration = System.currentTimeMillis() - milisecondtime;
             System.out.println("System Accessed!");
+            System.out.println("System Time: "+duration);
         }
         else {
             httpServletResponse.setStatus(401);
