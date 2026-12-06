@@ -7,6 +7,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.util.UUID;
 
 @Component
 @Order(1)
@@ -20,6 +21,10 @@ public class LoggingFilter implements Filter {
         String token = httpServletRequest.getHeader("token");
 
         System.out.println("System Connected!");
+
+        String uuid = UUID.randomUUID().toString();
+
+        httpServletResponse.setHeader("XID",uuid);
 
         if (token.equals("2006")) {
             chain.doFilter(request,response);
