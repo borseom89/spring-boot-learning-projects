@@ -19,6 +19,7 @@ public class LoggingFilter implements Filter {
         HttpServletResponse httpServletResponse = (HttpServletResponse) response;
 
         String token = httpServletRequest.getHeader("token");
+        String apikey = httpServletRequest.getHeader("api");
 
         System.out.println("System Connected!");
 
@@ -28,7 +29,7 @@ public class LoggingFilter implements Filter {
 
         long milisecondtime = System.currentTimeMillis();
 
-        if (token.equals("2006")) {
+        if (token.equals("2006") && apikey.equals("om")) {
             chain.doFilter(request,response);
             long duration = System.currentTimeMillis() - milisecondtime;
             System.out.println("System Accessed!");
@@ -36,6 +37,10 @@ public class LoggingFilter implements Filter {
         }
         else {
             httpServletResponse.setStatus(401);
+            httpServletResponse.setContentType("application/json");
+            httpServletResponse.getWriter().write("{\n" +
+                    "    \"message\":\"Invalid hai ye mere bhai!\"\n" +
+                    "}");
             System.out.println("System Disconnected!");
         }
     }
