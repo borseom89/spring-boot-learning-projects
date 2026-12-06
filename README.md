@@ -9,6 +9,7 @@ New learning projects will be added to this repository over time. This repositor
 | Project | Description |
 | --- | --- |
 | [`01-todo-dto-validation`](./01-todo-dto-validation/) | A Todo REST API exploring request and response DTOs, validation constraints, Spring Data JPA, and MySQL. |
+| `03-servlet-filters` | Exploring Spring/Servlet `Filter` (`LoggingFilter`, `HappyFilter`) with `StudentController` and `StudentService`. |
 
 More projects will appear in this list as they are added. Each project directory may include its own README with setup instructions, technologies, and API details.
 
