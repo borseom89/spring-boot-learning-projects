@@ -1,6 +1,7 @@
 package com.weapon.filterDemo.controller;
 
 import com.weapon.filterDemo.dto.Student;
+import com.weapon.filterDemo.dto.StudentResponceDTO;
 import com.weapon.filterDemo.service.StudentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,8 +19,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<String> create(@RequestBody Student student) {
-        studentService.create(student);
-        return ResponseEntity.ok("DONE CREATED");
+    public ResponseEntity<StudentResponceDTO> create(@RequestBody Student student) {
+        StudentResponceDTO dto = studentService.create(student);
+        return ResponseEntity.ok(dto);
     }
 }
