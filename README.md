@@ -9,6 +9,7 @@ New learning projects will be added to this repository over time. This repositor
 | Project | Description |
 | --- | --- |
 | [`01-todo-dto-validation`](./01-todo-dto-validation/) | A Todo REST API exploring request and response DTOs, validation constraints, Spring Data JPA, and MySQL. |
+| `02-properties-and-profiles` | Exploring `application.properties`, Spring profiles (`dev`, `staging`, `prod`), and notification service beans (`Email`, `SMS`, `NotificationService`) via `ControllerDemo`. |
 | `03-servlet-filters` | Exploring Spring/Servlet `Filter` (`LoggingFilter`, `HappyFilter`) with `StudentController` and `StudentService`. |
 | `04-handler-interceptor` | Exploring Spring `HandlerInterceptor` (`preHandle`, `postHandle`, `afterCompletion`), interceptor registration, and `DeviceController`. |
 
