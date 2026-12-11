@@ -24,6 +24,12 @@ public class LoggingInterceptor implements HandlerInterceptor{
             System.out.println("Method: " + request.getMethod());
             System.out.println("Path: " + request.getRequestURI());
             System.out.println("Client IP: "+ request.getRemoteAddr());
+
+            if (handler instanceof HandlerMethod method) {
+                String controllerMethod = method.getBeanType().getName();
+                System.out.println("Method: "+controllerMethod);
+
+            }
             return true;
         }
 
