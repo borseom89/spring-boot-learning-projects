@@ -3,6 +3,7 @@ package com.example.Interceptor.interceptor;
 import jakarta.annotation.Nullable;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -12,6 +13,7 @@ import java.util.Random;
 import java.util.UUID;
 
 @Component
+@Order(2)
 public class LoggingInterceptor implements HandlerInterceptor{
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
@@ -19,6 +21,9 @@ public class LoggingInterceptor implements HandlerInterceptor{
 
         String token = request.getHeader("token");
 
+        if (token==null) {
+            return false;
+        }
         if (token.equals("123")) {
             System.out.println("Incoming Request");
             System.out.println("Method: " + request.getMethod());
