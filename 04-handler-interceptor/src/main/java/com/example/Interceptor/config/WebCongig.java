@@ -20,7 +20,11 @@ public class WebCongig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(authInterceptor).addPathPatterns("/api/**").excludePathPatterns("/admin/**");
-        registry.addInterceptor(loggingInterceptor);
+        registry.addInterceptor(authInterceptor)
+                .addPathPatterns("/api/**")
+                .excludePathPatterns("/admin/**")
+                .order(1);
+        registry.addInterceptor(loggingInterceptor)
+                .order(2);
     }
 }
