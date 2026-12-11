@@ -12,16 +12,15 @@ import java.util.Random;
 
 @Component
 public class LoggingInterceptor implements HandlerInterceptor{
-
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
 
         if (handler instanceof HandlerMethod handlerMethod) {
-            System.out.println("COntroller: "+handlerMethod.getBeanType().getName());
-            System.out.println("methodName; "+handlerMethod.getMethod().getName());
-            String s = request.getRequestURI();
-            System.out.println(s+" : Pre Handle Called!");
+            String url = handlerMethod.getBeanType().toString();
+
+            response.setHeader("Path",url);
+
         }
 
         Random random = new Random();
