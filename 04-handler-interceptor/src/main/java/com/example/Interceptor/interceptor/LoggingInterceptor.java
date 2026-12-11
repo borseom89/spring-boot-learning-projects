@@ -9,12 +9,30 @@ import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.Random;
+import java.util.UUID;
 
 @Component
 public class LoggingInterceptor implements HandlerInterceptor{
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
+
+        String token = request.getHeader("token");
+
+        if (token.equals("123")) {
+            System.out.println("Incoming Request");
+            System.out.println("Method: " + request.getMethod());
+            System.out.println("Path: " + request.getRequestURI());
+            return true;
+        }
+
+        System.out.println("Wrong INPUT!");
+        response.getWriter().write("""
+                {
+                "message":"Wrong Input"
+                }
+                """);
+        return false;
     }
 
 
@@ -22,7 +40,11 @@ public class LoggingInterceptor implements HandlerInterceptor{
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler,
                                  @Nullable Exception ex) throws Exception {
+        System.out.println("Request Completed");
+        String uuid = UUID.randomUUID().toString();
+        response.setHeader("UUID",uuid);
 
+        System.out.println("ID: "+uuid);
     }
 
 }
