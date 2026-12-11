@@ -15,21 +15,6 @@ public class LoggingInterceptor implements HandlerInterceptor{
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
-
-        if (handler instanceof HandlerMethod handlerMethod) {
-            String url = handlerMethod.getBeanType().toString();
-
-            response.setHeader("Path",url);
-
-        }
-
-        Random random = new Random();
-        int a = random.nextInt(1,3);
-        if (a==1) {
-            return true;
-        }
-        System.out.println("Not Completed!");
-        return false;
     }
 
 
@@ -37,7 +22,6 @@ public class LoggingInterceptor implements HandlerInterceptor{
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
                             @Nullable ModelAndView modelAndView) throws Exception {
 
-        System.out.println("POST Handle..");
     }
 
 
@@ -45,7 +29,6 @@ public class LoggingInterceptor implements HandlerInterceptor{
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler,
                                  @Nullable Exception ex) throws Exception {
 
-        System.out.println("After Completion!");
     }
 
 }
