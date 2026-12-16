@@ -8,6 +8,6 @@ import org.springframework.stereotype.Component;
 public class DeviceLoggs {
 
     public void logIN() {
-        System.out.println("Device Is Cumming!");
+        System.out.println("Device Is Comming!");
     }
 }
