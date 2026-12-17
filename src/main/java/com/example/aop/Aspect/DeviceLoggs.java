@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Aspect
 public class DeviceLoggs {
 
-    @Before("execution(com.example.aop.DeviceService.add())")
+    @Before("execution(String com.example.aop.DeviceService.add())")
     public void logIN() {
         System.out.println("Device Is Comming!");
     }

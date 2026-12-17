@@ -18,7 +18,7 @@ public class DeviceController {
 
     @PostMapping
     public ResponseEntity<String> targetAquired(@RequestBody Device device) {
-        service.add(device);
+        service.add();
         return ResponseEntity.ok("Executed.");
 
     }
