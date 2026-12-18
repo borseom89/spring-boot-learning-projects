@@ -15,8 +15,8 @@ public class DeviceService {
         device1.setId(device.getId());
         device1.setName(device.getName());
 
-//        return device1;
-        throw new RuntimeException("Error");
+        return device1;
+//        throw new RuntimeException("Error");
     }
 
     public String dum(String s) {
