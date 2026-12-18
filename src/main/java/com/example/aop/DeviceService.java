@@ -19,6 +19,11 @@ public class DeviceService {
         throw new RuntimeException("Error");
     }
 
+    public String dum(String s) {
+        System.out.println(s.length());
+        return s+" Who Need This shit";
+    }
+
 //    public void add(Device device) {
 //        System.out.println(device.getName() + " End OF IP: "+device.getIp());
 ////        System.out.println("END OF IP");

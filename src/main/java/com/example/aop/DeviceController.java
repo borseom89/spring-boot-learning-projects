@@ -2,10 +2,7 @@ package com.example.aop;
 
 import com.example.aop.dto.ResponceDevice;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/device")
@@ -22,5 +19,12 @@ public class DeviceController {
 //        service.add(device);
         return ResponseEntity.ok(service.add(device));
 
+    }
+
+
+    @GetMapping
+    public ResponseEntity<String> dum() {
+        String s = "wow";
+        return ResponseEntity.ok(service.dum(s));
     }
 }
