@@ -1,5 +1,6 @@
 package com.example.aop;
 
+import com.example.aop.dto.ResponceDevice;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,9 +18,9 @@ public class DeviceController {
 
 
     @PostMapping
-    public ResponseEntity<String> targetAquired(@RequestBody Device device) {
-        service.add(device);
-        return ResponseEntity.ok("Executed!");
+    public ResponseEntity<ResponceDevice> targetAquired(@RequestBody Device device) {
+//        service.add(device);
+        return ResponseEntity.ok(service.add(device));
 
     }
 }

@@ -1,6 +1,8 @@
 package com.example.aop.Aspect;
 
+import com.example.aop.dto.ResponceDevice;
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
 
@@ -9,27 +11,38 @@ import java.time.LocalDateTime;
 @Component
 @Aspect
 public class DeviceLoggs {
-
-    @Before("execution(boolean com.example.aop.DeviceService.add(com.example.aop.Device))")
-    public void logBefore(JoinPoint joinPoint) throws Exception {
-        System.out.println("Before: "+LocalDateTime.now());
-    }
-
-    @After("execution(boolean com.example.aop.DeviceService.add(com.example.aop.Device))")
-    public void logAfter() {
-        System.out.println("After: "+LocalDateTime.now());
-    }
-
-    @AfterReturning(value = "execution(boolean com.example.aop.DeviceService.add(com.example.aop.Device))" , returning = "res")
-    public void logAfterReturning(boolean res) {
-        if (res) {
-            System.out.println("Returning! Logged");
-        }
-    }
-
-//    @AfterThrowing("execution(boolean com.example.aop.DeviceService.add(com.example.aop.Device))")
-//    public void logAfterThrowing() {
-//        System.out.println("Throwing! Logged");
+//
+//    @Before("execution(* com.example.aop.DeviceService.add(..))")
+//    public void logBefore(JoinPoint joinPoint) throws Exception {
+//        System.out.println("Before: "+LocalDateTime.now());
 //    }
+//
+//    @After("execution(* com.example.aop.DeviceService.add(..))")
+//    public void logAfter() {
+//        System.out.println("After: "+LocalDateTime.now());
+//    }
+//
+//    @AfterReturning(value = "execution(* com.example.aop.DeviceService.add(..))" , returning = "res")
+//    public void logAfterReturning(ResponceDevice res) {
+////        res.setName("Kurkure!");
+////        res.setId(55);
+//        System.out.println("DONE UPDATED");
+//    }
+//`
+//    @AfterThrowing(value = "execution(* com.example.aop.DeviceService.add(..))", throwing = "exce")
+//    public void logAfterThrowing(Exception exce) {
+//        System.out.println("Exception Class: "+exce.getClass().getName());
+//        System.out.println("Exception MSG: "+exce.getMessage());
+//        System.out.println("Throwing! Logged");
+//
+//    }
+
+    @Around("execution(* com.example.aop.DeviceService.add(..))")
+    public ResponceDevice logAfter(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
+        System.out.println("Ar1: "+LocalDateTime.now());
+        ResponceDevice responceDevice = (ResponceDevice) proceedingJoinPoint.proceed();
+        System.out.println("Ar2: "+LocalDateTime.now());
+        return responceDevice;
+    }
 
 }
