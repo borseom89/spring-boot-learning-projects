@@ -12,6 +12,7 @@ New learning projects will be added to this repository over time. This repositor
 | `02-properties-and-profiles` | Exploring `application.properties`, Spring profiles (`dev`, `staging`, `prod`), and notification service beans (`Email`, `SMS`, `NotificationService`) via `ControllerDemo`. |
 | `03-servlet-filters` | Exploring Spring/Servlet `Filter` (`LoggingFilter`, `HappyFilter`) with `StudentController` and `StudentService`. |
 | `04-handler-interceptor` | Exploring Spring `HandlerInterceptor` (`preHandle`, `postHandle`, `afterCompletion`), interceptor registration, and `DeviceController`. |
+| `05-spring-aop` | Exploring Spring AOP (Aspect-Oriented Programming) with aspects, pointcuts, and advice (`@Before`, `@After`, `@Around`). |
 
 More projects will appear in this list as they are added. Each project directory may include its own README with setup instructions, technologies, and API details.
 
