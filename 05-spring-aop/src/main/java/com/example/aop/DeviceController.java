@@ -23,8 +23,8 @@ public class DeviceController {
 
 
     @GetMapping
-    public ResponseEntity<String> dum() {
-        String s = "wow";
+    public ResponseEntity<String> dum(@RequestParam String id) {
+        String s = id;
         return ResponseEntity.ok(service.dum(s));
     }
 }

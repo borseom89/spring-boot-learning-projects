@@ -37,21 +37,21 @@ public class DeviceLoggs {
 //
 //    }
 
-    @Around("execution(* com.example.aop.DeviceService.add(..))")
-    public ResponceDevice logAfter(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
-        System.out.println("Ar1: "+LocalDateTime.now());
-        try {
-            ResponceDevice responceDevice = (ResponceDevice) proceedingJoinPoint.proceed();
-            System.out.println("Continue!");
-            return responceDevice;
-        } catch (Exception e) {
-            System.out.println("Error");
-            throw e;
-        }
-
-        finally {
-            System.out.println("Ar2: "+LocalDateTime.now());
-        }
-    }
+//    @Around("execution(* com.example.aop.DeviceService.add(..))")
+//    public ResponceDevice logAfter(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
+//        System.out.println("Ar1: "+LocalDateTime.now());
+//        try {
+//            ResponceDevice responceDevice = (ResponceDevice) proceedingJoinPoint.proceed();
+//            System.out.println("Continue!");
+//            return responceDevice;
+//        } catch (Exception e) {
+//            System.out.println("Error");
+//            throw e;
+//        }
+//
+//        finally {
+//            System.out.println("Ar2: "+LocalDateTime.now());
+//        }
+//    }
 
 }

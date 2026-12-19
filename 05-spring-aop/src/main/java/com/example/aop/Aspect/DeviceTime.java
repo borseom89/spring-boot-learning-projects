@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class DeviceTime {
 
-    @Before("execution=()")
+    @Before("execution(* com.example.aop.DeviceService.* (*))")
     public void logBefore() {
         System.out.println("Logging Right Now!");
     }
