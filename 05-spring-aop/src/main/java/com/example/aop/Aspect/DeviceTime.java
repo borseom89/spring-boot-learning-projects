@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class DeviceTime {
 
-    @Pointcut("@annotation(jdk.jfr.Timestamp) || bean(deviceService)")
+    @Pointcut("@annotation(jdk.jfr.Timestamp) && bean(deviceService)")
     public void logMethodMethod() {}
 
     @Before("logMethodMethod()")
