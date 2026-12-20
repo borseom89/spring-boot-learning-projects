@@ -9,10 +9,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class DeviceTime {
 
-    @Pointcut("@annotation(jdk.jfr.Timestamp) && bean(deviceService)")
+    @Pointcut("execution(String com.example.aop..*Student(*))")
     public void logMethodMethod() {}
 
-    @Before("logMethodMethod(")
+    @Before("logMethodMethod()")
     public void logBefore() {
         System.out.println("Logging Right Now!");
     }

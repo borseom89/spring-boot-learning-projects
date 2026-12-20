@@ -22,9 +22,10 @@ public class DeviceService {
     }
 
     @Timestamp
-    public String dum(String s) {
+    public String getStudent(String s,String a) {
+//        String s = "Hope";
         System.out.println(s.length());
-        return s+" Who Need This shit";
+        return s+a+" Who Need This shit";
     }
 
 //    public void add(Device device) {

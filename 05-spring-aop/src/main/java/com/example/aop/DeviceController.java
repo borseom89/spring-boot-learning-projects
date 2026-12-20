@@ -25,6 +25,6 @@ public class DeviceController {
     @GetMapping
     public ResponseEntity<String> dum(@RequestParam String id) {
         String s = id;
-        return ResponseEntity.ok(service.dum(s));
+        return ResponseEntity.ok(service.getStudent(s,s));
     }
 }
