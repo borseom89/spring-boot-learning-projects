@@ -12,7 +12,7 @@ public class DeviceTime {
     @Pointcut("@annotation(jdk.jfr.Timestamp) && bean(deviceService)")
     public void logMethodMethod() {}
 
-    @Before("logMethodMethod()")
+    @Before("logMethodMethod(")
     public void logBefore() {
         System.out.println("Logging Right Now!");
     }
