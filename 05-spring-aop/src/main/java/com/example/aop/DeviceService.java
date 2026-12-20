@@ -1,12 +1,14 @@
 package com.example.aop;
 
 import com.example.aop.dto.ResponceDevice;
+import jdk.jfr.Timestamp;
 import org.springframework.stereotype.Service;
 
 import java.util.Random;
 
 @Service
 public class DeviceService {
+
 
     public ResponceDevice add(Device device) {
         System.out.println(device.getName() + " End OF IP: "+device.getIp());
@@ -19,6 +21,7 @@ public class DeviceService {
 //        throw new RuntimeException("Error");
     }
 
+    @Timestamp
     public String dum(String s) {
         System.out.println(s.length());
         return s+" Who Need This shit";
