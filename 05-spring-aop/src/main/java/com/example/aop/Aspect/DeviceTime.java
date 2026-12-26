@@ -12,7 +12,7 @@ public class DeviceTime {
     @Pointcut("execution(String com.example.aop..*Student(..))")
     public void logMethodMethod() {}
 
-    @Pointcut("@annotation(jdk.jfr.Timestamp)")
+    @Pointcut("this(com.example.aop.DeviceService)")
     public void logMethodWithin() {}
 
     @Before("logMethodWithin()")
