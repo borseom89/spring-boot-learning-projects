@@ -9,13 +9,13 @@ import org.springframework.stereotype.Component;
 @Component
 public class DeviceTime {
 
-    @Pointcut("execution(String com.example.aop..*Student(*))")
+    @Pointcut("execution(String com.example.aop..*Student(..))")
     public void logMethodMethod() {}
 
-    @Pointcut("within(com.example.aop.DeviceService)")
+    @Pointcut("@annotation(jdk.jfr.Timestamp)")
     public void logMethodWithin() {}
 
-    @Before("logMethodMethod()")
+    @Before("logMethodWithin()")
     public void logBefore() {
         System.out.println("Logging Right Now!");
     }
