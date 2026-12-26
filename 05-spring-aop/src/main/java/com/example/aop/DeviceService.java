@@ -7,9 +7,10 @@ import org.springframework.stereotype.Service;
 import java.util.Random;
 
 @Service
-public class DeviceService {
+public class DeviceService implements DeviceInt{
 
 
+    @Override
     public ResponceDevice add(Device device) {
         System.out.println(device.getName() + " End OF IP: "+device.getIp());
 
@@ -21,6 +22,7 @@ public class DeviceService {
 //        throw new RuntimeException("Error");
     }
 
+    @Override
     @Timestamp
     public String getStudent(String s,String a) {
 //        String s = "Hope";

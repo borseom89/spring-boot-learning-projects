@@ -7,9 +7,9 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/device")
 public class DeviceController {
-    private DeviceService service;
+    private DeviceInt service;
 
-    public DeviceController(DeviceService service) {
+    public DeviceController(DeviceInt service) {
         this.service = service;
     }
 
